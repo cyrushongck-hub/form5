@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APC — Form 5 Scaffold Inspection Register</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .apc-shell {
+      --background: #f1f5f9;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #dce5f0;
+      --border: #cbd8e8;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #64748b;
+      --primary: #0f4280;
+      --primary-foreground: #ffffff;
+      --secondary: #e8f0fa;
+      --secondary-foreground: #0b2a52;
+      --link: #0f4280;
+      --success: #047857;
+      --warning: #b45309;
+      --error: #b91c1c;
+      background: linear-gradient(180deg, #0b2a52 0%, #103a6d 55%, #0d2f5a 100%);
+      color: var(--foreground);
+      min-height: 100vh;
+    }
+    .apc-topbar {
+      background: #071d3a;
+      border-bottom: 1px solid rgba(191, 219, 254, 0.18);
+    }
+    .apc-nav-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(191, 219, 254, 0.25);
+      color: #ffffff;
+    }
+    .apc-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .apc-card-shadow {
+      box-shadow: 0 6px 20px rgba(4, 17, 36, 0.2);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .apc-shell { background: #ffffff !important; color: #000000 !important; }
+      .apc-topbar { background: #ffffff !important; border-bottom: 2px solid #0b2a52 !important; }
+      .apc-print-dark { color: #0b2a52 !important; }
+      .apc-print-muted { color: #334155 !important; }
+      .apc-card-shadow { box-shadow: none !important; }
+      .print-card { border: 1px solid #ccc !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div class="apc-shell">
+    <!-- Corporate Top Bar (Logo & Company Name at Top-Left) -->
+    <div class="apc-topbar">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Top-Left Brand Block: Company Logo + Name -->
+        <div class="flex items-center gap-3 min-w-0">
+          <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
+
+          <!-- Default APC Emblem + Upload trigger (shown until custom logo uploaded) -->
+          <div id="btnAddLogo" role="button" tabindex="0"
+            class="shrink-0 flex items-center gap-2 cursor-pointer group"
+            title="Click to upload official APC company logo (PNG, JPG, SVG)">
+            <div class="h-11 w-11 rounded-lg bg-white text-[#0b2a52] font-extrabold text-sm tracking-tight flex items-center justify-center shadow-sm border border-blue-200/60 group-hover:ring-2 group-hover:ring-sky-300 transition">
+              APC
+            </div>
+            <span class="no-print text-xs px-2 py-0.5 rounded bg-white/10 text-blue-100 border border-blue-200/25 group-hover:bg-white/20 transition">
+              + Logo
+            </span>
+          </div>
+
+          <!-- Uploaded Logo Display -->
+          <div id="logoPreviewWrap" class="hidden shrink-0 flex items-center gap-2">
+            <div class="h-11 max-w-[150px] rounded-lg bg-white px-2 py-1 flex items-center justify-center overflow-hidden shadow-sm border border-blue-200/60">
+              <img id="companyLogoImg" src="" alt="Asian Projects Company Limited Logo" class="max-h-9 max-w-[134px] w-auto object-contain" />
+            </div>
+            <div class="no-print flex flex-col gap-0.5 text-xs">
+              <button id="btnChangeLogo" type="button" class="text-left text-sky-200 hover:text-white hover:underline cursor-pointer">Change</button>
+              <button id="btnRemoveLogo" type="button" class="text-left text-blue-200/70 hover:text-red-300 hover:underline cursor-pointer">Remove</button>
+            </div>
+          </div>
+
+          <!-- Company Name -->
+          <div class="min-w-0">
+            <div class="apc-print-dark text-base sm:text-lg font-bold tracking-tight text-white leading-tight truncate">
+              APC <span class="font-normal text-blue-200/70 mx-1 hidden sm:inline">|</span>
+              <span class="block sm:inline text-xs sm:text-sm font-medium text-blue-100 apc-print-muted">Asian Projects Company Limited</span>
+            </div>
+            <div class="text-xs text-blue-200/75 apc-print-muted truncate">
+              E&amp;M and Scaffolding Solutions &middot; Hong Kong
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Right Utility Controls -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="btnNotifyToggle" type="button"
+            class="apc-nav-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 0 0-4-5.7V5a2 2 0 1 0-4 0v.3A6 6 0 0 0 6 11v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" />
+            </svg>
+            <span id="notifyBtnLabel">Enable Alerts</span>
+          </button>
+
+          <button id="btnExportAllIcs" type="button"
+            class="apc-nav-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer"
+            title="Download calendar file with 2-day and 1-day alarms for all active scaffolds">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            Export .ics
+          </button>
+
+          <button id="btnExportCsv" type="button"
+            class="apc-nav-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer">
+            Export CSV
+          </button>
+
+          <button id="btnPrint" type="button"
+            class="apc-nav-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer">
+            Print
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+      <!-- Page Title Strip -->
+      <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-1">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="apc-print-dark text-xl sm:text-2xl font-bold tracking-tight text-white">
+              Form 5 Scaffold Inspection Register
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-white/15 text-blue-100 border border-blue-200/30 apc-print-dark">
+              14-Day Cycle &middot; HK Mon–Sat
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-blue-100/85 apc-print-muted mt-1">
+            Fortnightly scaffold inspection log with automatic Sunday &amp; HK Statutory Holiday early adjustment and 2-day / 1-day reminders.
+          </p>
+        </div>
+      </header>
+
+    <!-- Notification Status / Toast Banner -->
+    <div id="toastBar" class="hidden rounded-lg px-3.5 py-2.5 text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center justify-between gap-3 no-print">
+      <span id="toastText"></span>
+      <button id="btnCloseToast" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Dismiss</button>
+    </div>
+
+    <!-- Upcoming & Overdue Reminder Panel (1-Day, 2-Day, Due Today, Overdue) -->
+    <section id="alertsSection" class="hidden rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 space-y-3" aria-label="Inspection Reminders">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[var(--warning)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18.4A2 2 0 0 0 3.5 21.4h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+          </svg>
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">
+            Action Required: Form 5 Update Reminders
+          </h2>
+          <span id="alertCountBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-[var(--secondary)] text-[var(--foreground)]">0</span>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">Notifying at 2 days, 1 day, and due date</span>
+      </div>
+      <div id="alertsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- Summary Metrics -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Summary">
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Active Scaffolds</div>
+        <div id="statTotal" class="text-2xl font-semibold tabular-nums mt-1 text-[var(--foreground)]">0</div>
+      </div>
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Overdue / Due Today</div>
+        <div id="statOverdue" class="text-2xl font-semibold tabular-nums mt-1 text-[var(--error)]">0</div>
+      </div>
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">1-Day &amp; 2-Day Notices</div>
+        <div id="statSoon" class="text-2xl font-semibold tabular-nums mt-1 text-[var(--warning)]">0</div>
+      </div>
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Valid (&gt; 2 Days)</div>
+        <div id="statValid" class="text-2xl font-semibold tabular-nums mt-1 text-[var(--success)]">0</div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Form 5 Input Form -->
+      <section class="lg:col-span-4 rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 no-print" aria-label="Input Form 5 Details">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--card-border)]">
+          <h2 id="formHeading" class="text-base font-semibold text-[var(--foreground)]">New Form 5 Record</h2>
+          <button id="btnCancelEdit" type="button" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="scaffoldForm" class="space-y-3.5" novalidate>
+          <input type="hidden" id="editId" value="" />
+
+          <div>
+            <label for="scaffoldNumber" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+              Scaffold Number <span class="text-[var(--muted-foreground)] font-normal">(optional)</span>
+            </label>
+            <input id="scaffoldNumber" name="scaffoldNumber" type="text"
+              placeholder="e.g. SCF-A-014"
+              class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+
+          <div>
+            <label for="saoNumber" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+              SAO Number <span class="text-[var(--muted-foreground)] font-normal">(optional, if applicable)</span>
+            </label>
+            <input id="saoNumber" name="saoNumber" type="text"
+              placeholder="e.g. SAO-2026-088"
+              class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-2">
+            <div>
+              <label for="scaffoldLocation" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+                Scaffold Location <span class="text-[var(--error)]">*</span>
+              </label>
+              <select id="scaffoldLocation" name="scaffoldLocation" required
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="">-- Select Scaffold Location --</option>
+                <option value="CPPS">CPPS</option>
+                <option value="BPPS">BPPS</option>
+                <option value="GRS">GRS</option>
+                <option value="O-PARK 1">O-PARK 1</option>
+                <option value="O-PARK 2">O-PARK 2</option>
+                <option value="T-PARK">T-PARK</option>
+                <option value="LAMMA ISLAND">LAMMA ISLAND</option>
+                <option value="SHEK KWU CHAU">SHEK KWU CHAU</option>
+                <option value="OTHERS">OTHERS</option>
+              </select>
+            </div>
+            <div id="otherLocationWrap" class="hidden">
+              <label for="scaffoldLocationOther" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+                Specify Other Location <span class="text-[var(--error)]">*</span>
+              </label>
+              <input id="scaffoldLocationOther" name="scaffoldLocationOther" type="text"
+                placeholder="Enter scaffold location..."
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="locationDescription" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+              Description / Location <span class="text-[var(--muted-foreground)] font-normal">(optional)</span>
+            </label>
+            <input id="locationDescription" name="locationDescription" type="text"
+              placeholder="e.g. Unit 1 Boiler House, +12m Level"
+              class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-2">
+            <div>
+              <label for="cpName" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+                Scaffold CP Name (Competent Person) <span class="text-[var(--error)]">*</span>
+              </label>
+              <select id="cpName" name="cpName" required
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="">-- Select Scaffold CP Name --</option>
+                <option value="Chhetri Ram Babu">Chhetri Ram Babu</option>
+                <option value="Gurung Binay">Gurung Binay</option>
+                <option value="Gurung Gupta Man">Gurung Gupta Man</option>
+                <option value="Gurung Hemraj">Gurung Hemraj</option>
+                <option value="Gurung Kamal">Gurung Kamal</option>
+                <option value="Gurung Keshab Chandra">Gurung Keshab Chandra</option>
+                <option value="Gurung Kridesh">Gurung Kridesh</option>
+                <option value="Gurung Mohanish">Gurung Mohanish</option>
+                <option value="Gurung Pran Kumar">Gurung Pran Kumar</option>
+                <option value="Gurung Raju">Gurung Raju</option>
+                <option value="Gurung Tak Bahadur">Gurung Tak Bahadur</option>
+                <option value="Gurung Tirtharaj">Gurung Tirtharaj</option>
+                <option value="Gurung Yem Bahadur">Gurung Yem Bahadur</option>
+                <option value="OTHERS">OTHERS</option>
+              </select>
+            </div>
+            <div id="otherCpWrap" class="hidden">
+              <label for="cpNameOther" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+                Specify Other CP Name <span class="text-[var(--error)]">*</span>
+              </label>
+              <input id="cpNameOther" name="cpNameOther" type="text"
+                placeholder="Enter Competent Person name..."
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="inspectionDate" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+                Inspection Date <span class="text-[var(--error)]">*</span>
+              </label>
+              <input id="inspectionDate" name="inspectionDate" type="date" required
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+
+            <div>
+              <label for="inspectionResult" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+                Form 5 Result
+              </label>
+              <select id="inspectionResult" name="inspectionResult"
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="Is in Safe Working Order">Is in Safe Working Order</option>
+                <option value="Rectification Needed">Rectification Needed</option>
+                <option value="Unsafe / Do Not Use">Unsafe / Do Not Use</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Auto-calculated 14-day schedule preview -->
+          <div class="rounded-md border border-[var(--card-border)] bg-[var(--background)] p-3 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[var(--muted-foreground)]">Next Inspection Due</span>
+              <span id="previewDueDate" class="font-mono font-semibold text-[var(--foreground)] text-right">—</span>
+            </div>
+            <div id="previewAdjustNote" class="hidden text-[var(--warning)] leading-snug"></div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[var(--muted-foreground)]">2-Day Advance Notice</span>
+              <span id="previewNotice2d" class="font-mono text-[var(--warning)]">—</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[var(--muted-foreground)]">1-Day Advance Notice</span>
+              <span id="previewNotice1d" class="font-mono text-[var(--error)]">—</span>
+            </div>
+            <div class="text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+              HK Mon–Sat rule: moves earlier if 14th day falls on Sunday or HK Statutory Holiday (incl. Christmas).
+            </div>
+          </div>
+
+          <div>
+            <label for="remarks" class="block text-xs font-medium text-[var(--foreground)] mb-1">
+              Remarks <span class="text-[var(--muted-foreground)] font-normal">(optional)</span>
+            </label>
+            <textarea id="remarks" name="remarks" rows="2"
+              placeholder="e.g. All guardrails, toe-boards, and ties verified."
+              class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-y"></textarea>
+          </div>
+
+          <p id="formError" class="hidden text-xs text-[var(--error)] font-medium"></p>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btnSubmit" type="submit"
+              class="flex-1 px-4 py-2 rounded-md text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+              Save Form 5 Record
+            </button>
+            <button id="btnResetForm" type="button"
+              class="px-3 py-2 rounded-md text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
+              Clear
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Scaffold Register & Filter Controls -->
+      <section class="lg:col-span-8 space-y-3 min-w-0" aria-label="Scaffold Register">
+        <!-- Toolbar -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5 no-print">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1 min-w-0">
+              <input id="searchInput" type="search"
+                placeholder="Search scaffold no., SAO no., location, description, or CP name..."
+                class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="sortSelect" aria-label="Sort records"
+                class="rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs text-[var(--foreground)]">
+                <option value="dueAsc">Sort: Soonest Due</option>
+                <option value="dueDesc">Sort: Latest Due</option>
+                <option value="numAsc">Sort: Scaffold No. (A–Z)</option>
+              </select>
+              <button id="btnLoadSample" type="button"
+                class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition whitespace-nowrap cursor-pointer">
+                Load Demo
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="filterLocation" aria-label="Filter by Scaffold Location"
+              class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs text-[var(--foreground)]">
+              <option value="">All Locations</option>
+            </select>
+            <select id="filterCp" aria-label="Filter by Scaffold CP Name"
+              class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs text-[var(--foreground)]">
+              <option value="">All CP Names</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5" role="tablist">
+              <button data-filter="all" type="button" class="filter-tab px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer">All Active</button>
+              <button data-filter="attention" type="button" class="filter-tab px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer">Alerts (&le; 2 Days)</button>
+              <button data-filter="overdue" type="button" class="filter-tab px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer">Overdue / Today</button>
+              <button data-filter="notice" type="button" class="filter-tab px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer">1 &amp; 2-Day Notice</button>
+              <button data-filter="valid" type="button" class="filter-tab px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer">Valid (&gt; 2 Days)</button>
+              <button data-filter="dismantled" type="button" class="filter-tab px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer">Dismantled / Cancel (<span id="dismantledTabCount">0</span>)</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="filterSummary" class="text-[var(--muted-foreground)] tabular-nums"></span>
+              <button id="btnClearFilters" type="button" class="hidden text-[var(--link)] hover:underline cursor-pointer whitespace-nowrap">Reset filters</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Records List -->
+        <div id="recordsContainer" class="space-y-3"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Re-inspect (14-Day Update) Modal -->
+  <div id="reinspectModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="reinspectTitle">
+    <div class="w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+        <h3 id="reinspectTitle" class="text-base font-semibold text-[var(--foreground)]">Update Form 5 Inspection</h3>
+        <button id="btnCloseReinspect" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Close</button>
+      </div>
+      <p id="reinspectSubtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+
+      <form id="reinspectForm" class="space-y-3">
+        <input type="hidden" id="reinspectId" />
+        <div>
+          <label for="reinspectDate" class="block text-xs font-medium text-[var(--foreground)] mb-1">New Inspection Date</label>
+          <input id="reinspectDate" type="date" required
+            class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+        </div>
+        <div class="space-y-2">
+          <div>
+            <label for="reinspectCp" class="block text-xs font-medium text-[var(--foreground)] mb-1">Scaffold CP Name</label>
+            <select id="reinspectCp" required
+              class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]">
+              <option value="">-- Select Scaffold CP Name --</option>
+              <option value="Chhetri Ram Babu">Chhetri Ram Babu</option>
+              <option value="Gurung Binay">Gurung Binay</option>
+              <option value="Gurung Gupta Man">Gurung Gupta Man</option>
+              <option value="Gurung Hemraj">Gurung Hemraj</option>
+              <option value="Gurung Kamal">Gurung Kamal</option>
+              <option value="Gurung Keshab Chandra">Gurung Keshab Chandra</option>
+              <option value="Gurung Kridesh">Gurung Kridesh</option>
+              <option value="Gurung Mohanish">Gurung Mohanish</option>
+              <option value="Gurung Pran Kumar">Gurung Pran Kumar</option>
+              <option value="Gurung Raju">Gurung Raju</option>
+              <option value="Gurung Tak Bahadur">Gurung Tak Bahadur</option>
+              <option value="Gurung Tirtharaj">Gurung Tirtharaj</option>
+              <option value="Gurung Yem Bahadur">Gurung Yem Bahadur</option>
+              <option value="OTHERS">OTHERS</option>
+            </select>
+          </div>
+          <div id="reinspectOtherCpWrap" class="hidden">
+            <label for="reinspectCpOther" class="block text-xs font-medium text-[var(--foreground)] mb-1">Specify Other CP Name</label>
+            <input id="reinspectCpOther" type="text" placeholder="Enter Competent Person name..."
+              class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+          </div>
+        </div>
+        <div>
+          <label for="reinspectSao" class="block text-xs font-medium text-[var(--foreground)] mb-1">SAO Number (if updated)</label>
+          <input id="reinspectSao" type="text"
+            class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+        </div>
+        <div>
+          <label for="reinspectResult" class="block text-xs font-medium text-[var(--foreground)] mb-1">Inspection Result / Action</label>
+          <select id="reinspectResult"
+            class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]">
+            <option value="Is in Safe Working Order">Is in Safe Working Order</option>
+            <option value="Rectification Needed">Rectification Needed</option>
+            <option value="Unsafe / Do Not Use">Unsafe / Do Not Use</option>
+            <option value="Dismantle Scaffold">Dismantle Scaffold</option>
+          </select>
+        </div>
+        <div>
+          <label for="reinspectRemarks" class="block text-xs font-medium text-[var(--foreground)] mb-1">Remarks</label>
+          <textarea id="reinspectRemarks" rows="2"
+            class="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]"></textarea>
+        </div>
+        <div class="rounded-md border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span id="reinspectNextDueLabel" class="text-[var(--muted-foreground)]">Next Inspection Due</span>
+            <span id="reinspectNextDue" class="font-mono font-semibold text-[var(--foreground)] text-right">—</span>
+          </div>
+          <div id="reinspectAdjustNote" class="hidden text-[var(--warning)] leading-snug"></div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btnCancelReinspect" type="button"
+            class="px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
+            Cancel
+          </button>
+          <button id="btnReinspectSubmit" type="submit"
+            class="px-4 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Confirm &amp; Reset 14 Days
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="w-full max-w-lg rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+        <h3 id="historyTitle" class="text-base font-semibold text-[var(--foreground)]">Inspection History</h3>
+        <button id="btnCloseHistory" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Close</button>
+      </div>
+      <div id="historyBody" class="overflow-y-auto space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'form5_scaffold_records_v1';
+      const NOTIFY_LOG_KEY = 'form5_scaffold_notified_v1';
+      const NOTIFY_PREF_KEY = 'form5_scaffold_notify_enabled_v1';
+      const LOGO_STORAGE_KEY = 'form5_company_logo_v1';
+      // Optional: paste a logo image URL or base64 data URI below to pre-load your company logo by default
+      const DEFAULT_COMPANY_LOGO_URL = '';
+      const CYCLE_DAYS = 14;
+
+      const PRESET_LOCATIONS = [
+        'CPPS', 'BPPS', 'GRS', 'O-PARK 1', 'O-PARK 2',
+        'T-PARK', 'LAMMA ISLAND', 'SHEK KWU CHAU'
+      ];
+
+      const PRESET_CP_NAMES = [
+        'Chhetri Ram Babu',
+        'Gurung Binay',
+        'Gurung Gupta Man',
+        'Gurung Hemraj',
+        'Gurung Kamal',
+        'Gurung Keshab Chandra',
+        'Gurung Kridesh',
+        'Gurung Mohanish',
+        'Gurung Pran Kumar',
+        'Gurung Raju',
+        'Gurung Tak Bahadur',
+        'Gurung Tirtharaj',
+        'Gurung Yem Bahadur'
+      ];
+
+      let records = [];
+      let currentFilter = 'all';
+      let currentSearch = '';
+      let currentLocationFilter = '';
+      let currentCpFilter = '';
+      let currentSort = 'dueAsc';
+
+      // --- Date Helpers (Local Timezone Safe) ---
+      function parseLocalDate(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatLocalDate(dt) {
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function todayStr() {
+        return formatLocalDate(new Date());
+      }
+
+      function addDays(dateStr, days) {
+        const dt = parseLocalDate(dateStr);
+        dt.setDate(dt.getDate() + days);
+        return formatLocalDate(dt);
+      }
+
+      function diffDaysFromToday(targetDateStr) {
+        const target = parseLocalDate(targetDateStr);
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        return Math.round((target - today) / 86400000);
+      }
+
+      // --- Hong Kong Statutory Holidays (with Christmas Day) + Sunday Substitutions ---
+      const HK_STATUTORY_HOLIDAYS = {
+        // 2026 Official HK Labour Department Statutory Holidays (with Christmas Day)
+        '2026-01-01': "New Year's Day",
+        '2026-02-17': "Lunar New Year's Day",
+        '2026-02-18': '2nd Day of Lunar New Year',
+        '2026-02-19': '3rd Day of Lunar New Year',
+        '2026-04-05': 'Ching Ming Festival',
+        '2026-04-06': 'Easter Monday',
+        '2026-04-07': 'Day following Easter Monday (Ching Ming Sub.)',
+        '2026-05-01': 'Labour Day',
+        '2026-05-24': 'Birthday of the Buddha',
+        '2026-05-25': 'Day following Birthday of the Buddha',
+        '2026-06-19': 'Tuen Ng Festival',
+        '2026-07-01': 'HKSAR Establishment Day',
+        '2026-09-26': 'Day following Mid-Autumn Festival',
+        '2026-10-01': 'National Day',
+        '2026-10-18': 'Chung Yeung Festival',
+        '2026-10-19': 'Day following Chung Yeung Festival',
+        '2026-12-25': 'Christmas Day',
+        '2026-12-26': 'First Weekday after Christmas Day',
+
+        // 2027 Official HK Labour Department Statutory Holidays (with Christmas Day)
+        '2027-01-01': "New Year's Day",
+        '2027-02-06': "Lunar New Year's Day",
+        '2027-02-08': '3rd Day of Lunar New Year',
+        '2027-02-09': '4th Day of Lunar New Year',
+        '2027-03-29': 'Easter Monday',
+        '2027-04-05': 'Ching Ming Festival',
+        '2027-05-01': 'Labour Day',
+        '2027-05-13': 'Birthday of the Buddha',
+        '2027-06-09': 'Tuen Ng Festival',
+        '2027-07-01': 'HKSAR Establishment Day',
+        '2027-09-16': 'Day following Mid-Autumn Festival',
+        '2027-10-01': 'National Day',
+        '2027-10-08': 'Chung Yeung Festival',
+        '2027-12-25': 'Christmas Day',
+        '2027-12-27': 'First Weekday after Christmas Day',
+
+        // 2028 Provisional HK Statutory Holidays (Good Friday added from 2028)
+        '2028-01-01': "New Year's Day",
+        '2028-01-26': "Lunar New Year's Day",
+        '2028-01-27': '2nd Day of Lunar New Year',
+        '2028-01-28': '3rd Day of Lunar New Year',
+        '2028-04-04': 'Ching Ming Festival',
+        '2028-04-14': 'Good Friday',
+        '2028-04-17': 'Easter Monday',
+        '2028-05-01': 'Labour Day',
+        '2028-05-02': 'Birthday of the Buddha',
+        '2028-05-28': 'Tuen Ng Festival',
+        '2028-05-29': 'Day following Tuen Ng Festival',
+        '2028-07-01': 'HKSAR Establishment Day',
+        '2028-10-01': 'National Day',
+        '2028-10-02': 'Day following National Day',
+        '2028-10-04': 'Day following Mid-Autumn Festival',
+        '2028-10-26': 'Chung Yeung Festival',
+        '2028-12-25': 'Christmas Day',
+        '2028-12-26': 'First Weekday after Christmas Day'
+      };
+
+      function getNonWorkingReason(dateStr) {
+        if (HK_STATUTORY_HOLIDAYS[dateStr]) return HK_STATUTORY_HOLIDAYS[dateStr];
+        const dt = parseLocalDate(dateStr);
+        const year = dt.getFullYear();
+        if (year < 2026 || year > 2028) {
+          const mmdd = dateStr.slice(5);
+          const fixedMap = {
+            '01-01': "New Year's Day",
+            '05-01': 'Labour Day',
+            '07-01': 'HKSAR Establishment Day',
+            '10-01': 'National Day',
+            '12-25': 'Christmas Day',
+            '12-26': 'First Weekday after Christmas Day'
+          };
+          if (fixedMap[mmdd]) return fixedMap[mmdd];
+          if (dt.getDay() === 1) {
+            const prevMmdd = addDays(dateStr, -1).slice(5);
+            if (fixedMap[prevMmdd]) return `Day following ${fixedMap[prevMmdd]}`;
+          }
+        }
+        if (dt.getDay() === 0) return 'Sunday';
+        return '';
+      }
+
+      function calculateNextDueSchedule(inspectionDateStr) {
+        const rawDueDate = addDays(inspectionDateStr, CYCLE_DAYS);
+        let dueDate = rawDueDate;
+        const skippedReasons = [];
+        let guard = 0;
+        while (guard < 14) {
+          const reason = getNonWorkingReason(dueDate);
+          if (!reason) break;
+          if (!skippedReasons.includes(reason)) skippedReasons.push(reason);
+          dueDate = addDays(dueDate, -1);
+          guard++;
+        }
+        const adjusted = dueDate !== rawDueDate;
+        const effectiveCycleDays = Math.max(
+          1,
+          Math.round((parseLocalDate(dueDate) - parseLocalDate(inspectionDateStr)) / 86400000)
+        );
+        return { rawDueDate, dueDate, adjusted, skippedReasons, effectiveCycleDays };
+      }
+
+      function formatPrettyDate(dateStr) {
+        if (!dateStr) return '—';
+        const dt = parseLocalDate(dateStr);
+        return dt.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // --- Status Calculation ---
+      function getRecordStatus(rec) {
+        const sched = calculateNextDueSchedule(rec.inspectionDate);
+        const { dueDate, rawDueDate, adjusted, skippedReasons, effectiveCycleDays } = sched;
+        const notice2dDate = addDays(dueDate, -2);
+        const notice1dDate = addDays(dueDate, -1);
+        const daysLeft = diffDaysFromToday(dueDate);
+        const daysElapsed = effectiveCycleDays - daysLeft;
+        const progressPct = Math.max(0, Math.min(100, Math.round((daysElapsed / effectiveCycleDays) * 100)));
+
+        let stage = 'valid';
+        let label = `${daysLeft} days left`;
+        let shortBadge = `${daysLeft}d left`;
+        let colorVar = 'var(--success)';
+
+        if (daysLeft < 0) {
+          stage = 'overdue';
+          const late = Math.abs(daysLeft);
+          label = `Overdue by ${late} day${late === 1 ? '' : 's'}`;
+          shortBadge = `Overdue ${late}d`;
+          colorVar = 'var(--error)';
+        } else if (daysLeft === 0) {
+          stage = 'due_today';
+          label = 'Due Today — Update Form 5 Now';
+          shortBadge = 'Due Today';
+          colorVar = 'var(--error)';
+        } else if (daysLeft === 1) {
+          stage = 'notify_1d';
+          label = '1-Day Notice — Due Tomorrow';
+          shortBadge = '1-Day Alert';
+          colorVar = 'var(--error)';
+        } else if (daysLeft === 2) {
+          stage = 'notify_2d';
+          label = '2-Day Notice — Due in 2 Days';
+          shortBadge = '2-Day Alert';
+          colorVar = 'var(--warning)';
+        }
+
+        return { dueDate, rawDueDate, adjusted, skippedReasons, notice2dDate, notice1dDate, daysLeft, progressPct, stage, label, shortBadge, colorVar };
+      }
+
+      // --- Storage ---
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            records = JSON.parse(raw);
+            let migrated = false;
+            records.forEach(rec => {
+              if (rec.result === 'Safe for Use') { rec.result = 'Is in Safe Working Order'; migrated = true; }
+              if (Array.isArray(rec.history)) {
+                rec.history.forEach(h => {
+                  if (h.result === 'Safe for Use') { h.result = 'Is in Safe Working Order'; migrated = true; }
+                });
+              }
+            });
+            if (migrated) saveRecords();
+            return;
+          }
+        } catch (e) {
+          console.warn('Could not read localStorage', e);
+        }
+        // Seed initial examples on first visit so user sees 1-day, 2-day & valid states immediately
+        records = createDemoRecords();
+        saveRecords();
+      }
+
+      function createDemoRecords() {
+        const t = todayStr();
+        return [
+          {
+            id: 'demo-1',
+            scaffoldNumber: 'SCF-T1-004',
+            saoNumber: 'SAO-2026-102',
+            location: 'CPPS',
+            locationDescription: 'Unit 2 Boiler House, +14m Level',
+            cpName: 'Chhetri Ram Babu',
+            inspectionDate: addDays(t, -13), // 1 day left!
+            result: 'Is in Safe Working Order',
+            remarks: 'Tie-ins and toe-boards verified. Schedule CP re-inspection tomorrow.',
+            history: []
+          },
+          {
+            id: 'demo-2',
+            scaffoldNumber: 'SCF-T2-019',
+            saoNumber: '',
+            location: 'O-PARK 1',
+            locationDescription: 'Anaerobic Digester #1 Walkway',
+            cpName: 'Gurung Binay',
+            inspectionDate: addDays(t, -12), // 2 days left!
+            result: 'Is in Safe Working Order',
+            remarks: 'Access ladder secured; 2-day advance reminder active.',
+            history: []
+          },
+          {
+            id: 'demo-3',
+            scaffoldNumber: 'SCF-B3-007',
+            saoNumber: 'SAO-2026-089',
+            location: 'T-PARK',
+            locationDescription: 'Incineration Plant Bay 3',
+            cpName: 'Gurung Pran Kumar',
+            inspectionDate: addDays(t, -4), // 10 days left
+            result: 'Is in Safe Working Order',
+            remarks: 'Post-typhoon check completed. All bracing intact.',
+            history: [
+              {
+                inspectionDate: addDays(t, -18),
+                cpName: 'Gurung Pran Kumar',
+                saoNumber: 'SAO-2026-089',
+                result: 'Is in Safe Working Order',
+                remarks: 'Initial Form 5 handover inspection.'
+              }
+            ]
+          }
+        ];
+      }
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (e) {
+          console.warn('Could not persist localStorage', e);
+        }
+      }
+
+      // --- Toast ---
+      let toastTimer = null;
+      function showToast(msg) {
+        const bar = document.getElementById('toastBar');
+        document.getElementById('toastText').textContent = msg;
+        bar.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => bar.classList.add('hidden'), 4500);
+      }
+
+      // --- Browser Notification Engine (1-Day & 2-Day Alerts) ---
+      function isNotifyEnabled() {
+        try {
+          return localStorage.getItem(NOTIFY_PREF_KEY) === 'true';
+        } catch {
+          return false;
+        }
+      }
+
+      function setNotifyEnabled(val) {
+        try {
+          localStorage.setItem(NOTIFY_PREF_KEY, val ? 'true' : 'false');
+        } catch {}
+        updateNotifyButton();
+      }
+
+      function updateNotifyButton() {
+        const label = document.getElementById('notifyBtnLabel');
+        if (!('Notification' in window)) {
+          label.textContent = 'Alerts: In-App Only';
+          return;
+        }
+        if (Notification.permission === 'granted' && isNotifyEnabled()) {
+          label.textContent = 'Alerts: On (1d & 2d)';
+        } else if (Notification.permission === 'denied') {
+          label.textContent = 'Alerts Blocked';
+        } else {
+          label.textContent = 'Enable Alerts';
+        }
+      }
+
+      function getNotifiedLog() {
+        try {
+          return JSON.parse(localStorage.getItem(NOTIFY_LOG_KEY) || '{}');
+        } catch {
+          return {};
+        }
+      }
+
+      function saveNotifiedLog(log) {
+        try {
+          localStorage.setItem(NOTIFY_LOG_KEY, JSON.stringify(log));
+        } catch {}
+      }
+
+      function checkAndSendNotifications(forceSummary = false) {
+        const dueItems = records
+          .filter(rec => !rec.dismantled)
+          .map(rec => ({ rec, st: getRecordStatus(rec) }))
+          .filter(x => ['overdue', 'due_today', 'notify_1d', 'notify_2d'].includes(x.st.stage));
+
+        if (!('Notification' in window) || Notification.permission !== 'granted' || !isNotifyEnabled()) {
+          return;
+        }
+
+        const log = getNotifiedLog();
+        const today = todayStr();
+        let sentCount = 0;
+
+        dueItems.forEach(({ rec, st }) => {
+          const key = `${rec.id}|${st.dueDate}|${st.stage}|${today}`;
+          if (!forceSummary && log[key]) return;
+          const label = getRecordLabel(rec);
+
+          const title = st.stage === 'notify_1d'
+            ? `1-Day Form 5 Reminder: ${label}`
+            : st.stage === 'notify_2d'
+              ? `2-Day Form 5 Reminder: ${label}`
+              : st.stage === 'due_today'
+                ? `Form 5 Due Today: ${label}`
+                : `Form 5 OVERDUE: ${label}`;
+
+          const locText = rec.locationDescription ? `${rec.location} — ${rec.locationDescription}` : rec.location;
+          const body = `Location: ${locText} | CP: ${rec.cpName}${rec.saoNumber ? ` | SAO: ${rec.saoNumber}` : ''} | Due: ${formatPrettyDate(st.dueDate)}`;
+
+          try {
+            new Notification(title, { body });
+            log[key] = true;
+            sentCount++;
+          } catch (err) {
+            console.warn('Notification error', err);
+          }
+        });
+
+        if (sentCount > 0) saveNotifiedLog(log);
+      }
+
+      function getRecordLabel(rec) {
+        return rec.scaffoldNumber || (rec.saoNumber ? `SAO ${rec.saoNumber}` : `${rec.location} Scaffold`);
+      }
+
+      async function handleNotifyToggle() {
+        if (!('Notification' in window)) {
+          showToast('Browser notifications are unavailable in this view. In-app banners and .ics calendar reminders remain active.');
+          return;
+        }
+
+        if (Notification.permission === 'granted') {
+          const next = !isNotifyEnabled();
+          setNotifyEnabled(next);
+          if (next) {
+            showToast('Browser alerts enabled for 2-day, 1-day, and due-date Form 5 reminders.');
+            checkAndSendNotifications(true);
+          } else {
+            showToast('Browser alerts paused. In-app reminder banners remain visible.');
+          }
+          return;
+        }
+
+        if (Notification.permission === 'denied') {
+          showToast('Browser notifications are blocked in site settings. Use the .ics calendar export for phone/desktop reminders.');
+          return;
+        }
+
+        try {
+          const perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            setNotifyEnabled(true);
+            showToast('Browser notifications enabled! You will be alerted at 2 days and 1 day before due dates.');
+            checkAndSendNotifications(true);
+          } else {
+            showToast('Notification permission not granted. In-app alerts and .ics calendar exports are still active.');
+          }
+        } catch {
+          showToast('Could not request notification permission in embedded view. Use Export .ics for device calendar alerts.');
+        }
+        updateNotifyButton();
+      }
+
+      // --- ICS Calendar Export (with 2-Day & 1-Day Alarms) ---
+      function escapeIcs(str) {
+        return String(str ?? '')
+          .replace(/\\/g, '\\\\')
+          .replace(/;/g, '\\;')
+          .replace(/,/g, '\\,')
+          .replace(/\r?\n/g, '\\n');
+      }
+
+      function buildVEvent(rec) {
+        const st = getRecordStatus(rec);
+        const ymd = st.dueDate.replace(/-/g, '');
+        const uid = `${rec.id}-${ymd}@form5-scaffold`;
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const label = getRecordLabel(rec);
+        const locFull = rec.locationDescription ? `${rec.location} - ${rec.locationDescription}` : rec.location;
+        const scfLine = rec.scaffoldNumber ? `Scaffold No: ${rec.scaffoldNumber}\n` : '';
+        const saoLine = rec.saoNumber ? `SAO Number: ${rec.saoNumber}\n` : '';
+        const descLine = rec.locationDescription ? `Description / Location: ${rec.locationDescription}\n` : '';
+        const desc = `Form 5 Fortnightly Scaffold Inspection (14-day cycle)\n${scfLine}${saoLine}Location: ${rec.location}\n${descLine}Scaffold CP: ${rec.cpName}\nLast Inspected: ${rec.inspectionDate}`;
+
+        return [
+          'BEGIN:VEVENT',
+          `UID:${uid}`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${ymd}T080000`,
+          `DTEND:${ymd}T083000`,
+          `SUMMARY:${escapeIcs(`Form 5 Inspection Due: ${label} (${rec.location})`)}`,
+          `LOCATION:${escapeIcs(locFull)}`,
+          `DESCRIPTION:${escapeIcs(desc)}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-P2D',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeIcs(`2-Day Reminder: Update Form 5 for ${label} at ${locFull} (CP: ${rec.cpName})`)}`,
+          'END:VALARM',
+          'BEGIN:VALARM',
+          'TRIGGER:-P1D',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeIcs(`1-Day Reminder: Update Form 5 tomorrow for ${label} at ${locFull} (CP: ${rec.cpName})`)}`,
+          'END:VALARM',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT0M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeIcs(`Due Today: Form 5 inspection required for ${label} (${locFull})`)}`,
+          'END:VALARM',
+          'END:VEVENT'
+        ].join('\r\n');
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportIcs(list, filename) {
+        if (!list.length) {
+          showToast('No scaffold records to export.');
+          return;
+        }
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Form5 Scaffold Inspection Tracker//EN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          ...list.map(buildVEvent),
+          'END:VCALENDAR'
+        ].join('\r\n');
+        downloadFile(filename, ics, 'text/calendar;charset=utf-8');
+        showToast(`Downloaded ${filename} with 2-day, 1-day, and due-date calendar alarms.`);
+      }
+
+      function exportCsv() {
+        if (!records.length) {
+          showToast('No scaffold records to export.');
+          return;
+        }
+        const headers = [
+          'Scaffold Number',
+          'SAO Number',
+          'Scaffold Location',
+          'Description / Location',
+          'Scaffold CP Name',
+          'Last Inspection Date',
+          'Next 14-Day Due Date',
+          '2-Day Notice Date',
+          '1-Day Notice Date',
+          'Days Remaining',
+          'Status',
+          'Form 5 Result',
+          'Remarks'
+        ];
+        const rows = records.map(rec => {
+          const st = getRecordStatus(rec);
+          const isDismantled = Boolean(rec.dismantled);
+          return [
+            rec.scaffoldNumber || '',
+            rec.saoNumber || '',
+            rec.location,
+            rec.locationDescription || '',
+            rec.cpName,
+            isDismantled ? (rec.dismantledDate || rec.inspectionDate) : rec.inspectionDate,
+            isDismantled ? '' : st.dueDate,
+            isDismantled ? '' : st.notice2dDate,
+            isDismantled ? '' : st.notice1dDate,
+            isDismantled ? '' : st.daysLeft,
+            isDismantled ? 'Dismantled / Cancelled' : st.shortBadge,
+            rec.result,
+            rec.remarks || ''
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+        });
+        const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+        downloadFile(`form5-scaffold-register-${todayStr()}.csv`, csv, 'text/csv;charset=utf-8');
+        showToast('Exported Form 5 register to CSV.');
+      }
+
+      // --- Render UI ---
+      function updateSchedulePreview() {
+        const dateVal = document.getElementById('inspectionDate').value;
+        const noteEl = document.getElementById('previewAdjustNote');
+        if (!dateVal) {
+          document.getElementById('previewDueDate').textContent = '—';
+          document.getElementById('previewNotice2d').textContent = '—';
+          document.getElementById('previewNotice1d').textContent = '—';
+          noteEl.classList.add('hidden');
+          noteEl.textContent = '';
+          return;
+        }
+        const sched = calculateNextDueSchedule(dateVal);
+        document.getElementById('previewDueDate').textContent = formatPrettyDate(sched.dueDate);
+        document.getElementById('previewNotice2d').textContent = formatPrettyDate(addDays(sched.dueDate, -2));
+        document.getElementById('previewNotice1d').textContent = formatPrettyDate(addDays(sched.dueDate, -1));
+        if (sched.adjusted) {
+          noteEl.textContent = `Moved earlier from ${formatPrettyDate(sched.rawDueDate)} (${sched.skippedReasons.join(', ')})`;
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.classList.add('hidden');
+          noteEl.textContent = '';
+        }
+      }
+
+      function populateFilterDropdowns(pool) {
+        const locSelect = document.getElementById('filterLocation');
+        const cpSelect = document.getElementById('filterCp');
+
+        const locCounts = new Map();
+        const cpCounts = new Map();
+        pool.forEach(({ rec }) => {
+          if (rec.location) locCounts.set(rec.location, (locCounts.get(rec.location) || 0) + 1);
+          if (rec.cpName) cpCounts.set(rec.cpName, (cpCounts.get(rec.cpName) || 0) + 1);
+        });
+
+        const customLocations = [...new Set(records.map(r => r.location).filter(v => v && !PRESET_LOCATIONS.includes(v)))].sort((a, b) => a.localeCompare(b));
+        const allLocations = [...PRESET_LOCATIONS, ...customLocations];
+        if (currentLocationFilter && !allLocations.includes(currentLocationFilter)) currentLocationFilter = '';
+
+        locSelect.innerHTML = `<option value="">All Locations</option>` + allLocations.map(loc => {
+          const count = locCounts.get(loc) || 0;
+          return `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}${count ? ` (${count})` : ''}</option>`;
+        }).join('');
+        locSelect.value = currentLocationFilter;
+
+        const customCps = [...new Set(records.map(r => r.cpName).filter(v => v && !PRESET_CP_NAMES.includes(v)))];
+        const allCps = [...new Set([...PRESET_CP_NAMES, ...customCps])].sort((a, b) => a.localeCompare(b));
+        if (currentCpFilter && !allCps.includes(currentCpFilter)) currentCpFilter = '';
+
+        cpSelect.innerHTML = `<option value="">All CP Names</option>` + allCps.map(cp => {
+          const count = cpCounts.get(cp) || 0;
+          return `<option value="${escapeHtml(cp)}">${escapeHtml(cp)}${count ? ` (${count})` : ''}</option>`;
+        }).join('');
+        cpSelect.value = currentCpFilter;
+      }
+
+      function render() {
+        const enriched = records.map(rec => ({ rec, st: getRecordStatus(rec) }));
+        const activeEnriched = enriched.filter(x => !x.rec.dismantled);
+        const dismantledEnriched = enriched.filter(x => x.rec.dismantled);
+
+        // Metrics (active scaffolds only)
+        const overdueCount = activeEnriched.filter(x => x.st.stage === 'overdue' || x.st.stage === 'due_today').length;
+        const soonCount = activeEnriched.filter(x => x.st.stage === 'notify_1d' || x.st.stage === 'notify_2d').length;
+        const validCount = activeEnriched.filter(x => x.st.stage === 'valid').length;
+
+        document.getElementById('statTotal').textContent = activeEnriched.length;
+        document.getElementById('statOverdue').textContent = overdueCount;
+        document.getElementById('statSoon').textContent = soonCount;
+        document.getElementById('statValid').textContent = validCount;
+        document.getElementById('dismantledTabCount').textContent = dismantledEnriched.length;
+
+        // Alerts section (active scaffolds <= 2 days only)
+        const alertItems = activeEnriched
+          .filter(x => x.st.daysLeft <= 2)
+          .sort((a, b) => a.st.daysLeft - b.st.daysLeft);
+
+        const alertsSection = document.getElementById('alertsSection');
+        const alertsList = document.getElementById('alertsList');
+        document.getElementById('alertCountBadge').textContent = alertItems.length;
+
+        if (alertItems.length > 0) {
+          alertsSection.classList.remove('hidden');
+          alertsList.innerHTML = alertItems.map(({ rec, st }) => {
+            const isCritical = st.stage === 'overdue' || st.stage === 'due_today' || st.stage === 'notify_1d';
+            const badgeStyle = isCritical
+              ? 'background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error);'
+              : 'background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning);';
+
+            return `
+              <div class="rounded-md border border-[var(--card-border)] bg-[var(--background)] p-3 flex flex-col justify-between gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-sm font-semibold text-[var(--foreground)]">${escapeHtml(getRecordLabel(rec))}</span>
+                      ${rec.saoNumber && rec.scaffoldNumber ? `<span class="font-mono text-xs text-[var(--muted-foreground)]">SAO: ${escapeHtml(rec.saoNumber)}</span>` : ''}
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${escapeHtml(rec.location)}${rec.locationDescription ? ` (${escapeHtml(rec.locationDescription)})` : ''} &middot; CP: ${escapeHtml(rec.cpName)}</div>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded text-xs font-semibold" style="${badgeStyle}">${escapeHtml(st.shortBadge)}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)] text-xs">
+                  <span class="text-[var(--muted-foreground)]">Due: <strong class="font-mono text-[var(--foreground)]">${formatPrettyDate(st.dueDate)}</strong></span>
+                  <div class="flex items-center gap-1.5 no-print">
+                    <button type="button" data-action="reinspect" data-id="${escapeHtml(rec.id)}"
+                      class="px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                      Update Form 5
+                    </button>
+                    <button type="button" data-action="ics" data-id="${escapeHtml(rec.id)}"
+                      class="px-2 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+                      .ics
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          alertsSection.classList.add('hidden');
+          alertsList.innerHTML = '';
+        }
+
+        // Filter tabs active styling
+        document.querySelectorAll('.filter-tab').forEach(btn => {
+          const active = btn.dataset.filter === currentFilter;
+          btn.className = active
+            ? 'filter-tab px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer'
+            : 'filter-tab px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] transition cursor-pointer';
+        });
+
+        const isDismantledView = currentFilter === 'dismantled';
+        const basePool = isDismantledView ? dismantledEnriched : activeEnriched;
+        populateFilterDropdowns(basePool);
+
+        // Apply search, location, CP name & status filter
+        const q = currentSearch.trim().toLowerCase();
+        let filtered = basePool.filter(({ rec, st }) => {
+          if (!isDismantledView) {
+            if (currentFilter === 'attention' && st.daysLeft > 2) return false;
+            if (currentFilter === 'overdue' && st.stage !== 'overdue' && st.stage !== 'due_today') return false;
+            if (currentFilter === 'notice' && st.stage !== 'notify_1d' && st.stage !== 'notify_2d') return false;
+            if (currentFilter === 'valid' && st.stage !== 'valid') return false;
+          }
+          if (currentLocationFilter && rec.location !== currentLocationFilter) return false;
+          if (currentCpFilter && rec.cpName !== currentCpFilter) return false;
+
+          if (!q) return true;
+          return [rec.scaffoldNumber, rec.saoNumber, rec.location, rec.locationDescription, rec.cpName, rec.remarks]
+            .some(f => String(f || '').toLowerCase().includes(q));
+        });
+
+        // Sort
+        filtered.sort((a, b) => {
+          if (isDismantledView && currentSort !== 'numAsc') {
+            const da = a.rec.dismantledDate || a.rec.inspectionDate || '';
+            const db = b.rec.dismantledDate || b.rec.inspectionDate || '';
+            return currentSort === 'dueAsc' ? db.localeCompare(da) : da.localeCompare(db);
+          }
+          if (currentSort === 'dueAsc') return a.st.daysLeft - b.st.daysLeft;
+          if (currentSort === 'dueDesc') return b.st.daysLeft - a.st.daysLeft;
+          return getRecordLabel(a.rec).localeCompare(getRecordLabel(b.rec));
+        });
+
+        // Filter summary & Reset button
+        const hasActiveFilters = Boolean(q || currentLocationFilter || currentCpFilter || currentFilter !== 'all');
+        document.getElementById('filterSummary').textContent = basePool.length
+          ? `Showing ${filtered.length} of ${basePool.length}`
+          : '';
+        document.getElementById('btnClearFilters').classList.toggle('hidden', !hasActiveFilters);
+
+        const container = document.getElementById('recordsContainer');
+        if (!filtered.length) {
+          container.innerHTML = isDismantledView
+            ? `
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-8 text-center space-y-2">
+                <p class="text-sm font-medium text-[var(--foreground)]">No records in Dismantled / Cancel List</p>
+                <p class="text-xs text-[var(--muted-foreground)]">When you click "Update (Reset 14d)" on an active scaffold and select "Dismantle Scaffold", it will move here.</p>
+              </div>
+            `
+            : `
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-8 text-center space-y-2">
+                <p class="text-sm font-medium text-[var(--foreground)]">No matching Form 5 scaffold records</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Add a scaffold on the left, adjust your filters, or click "Load Demo" to view sample records.</p>
+              </div>
+            `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(({ rec, st }) => {
+          const historyCount = Array.isArray(rec.history) ? rec.history.length : 0;
+
+          if (rec.dismantled) {
+            return `
+              <article class="print-card rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 space-y-3 opacity-90">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                  <div class="min-w-0 space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-mono text-base font-semibold text-[var(--foreground)]">${escapeHtml(rec.scaffoldNumber || 'No Scaffold No.')}</h3>
+                      ${rec.saoNumber
+                        ? `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">SAO: ${escapeHtml(rec.saoNumber)}</span>`
+                        : `<span class="text-xs text-[var(--muted-foreground)]">No SAO</span>`}
+                      <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--card-border)]">
+                        Dismantled / Cancelled
+                      </span>
+                    </div>
+                    <div class="text-sm text-[var(--foreground)]">
+                      <span class="font-medium">${escapeHtml(rec.location)}</span>${rec.locationDescription ? ` <span class="text-[var(--muted-foreground)]">&mdash; ${escapeHtml(rec.locationDescription)}</span>` : ''}
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)]">
+                      Competent Person (CP): <span class="font-medium text-[var(--foreground)]">${escapeHtml(rec.cpName)}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex sm:flex-col items-start sm:items-end gap-1 shrink-0">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                      Dismantled / Cancelled
+                    </span>
+                    <span class="text-xs text-[var(--muted-foreground)] font-mono">
+                      Date: ${formatPrettyDate(rec.dismantledDate || rec.inspectionDate)}
+                    </span>
+                  </div>
+                </div>
+
+                ${rec.remarks ? `<p class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] rounded px-2.5 py-1.5 border border-[var(--card-border)]">${escapeHtml(rec.remarks)}</p>` : ''}
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] no-print">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-action="restore" data-id="${escapeHtml(rec.id)}"
+                      class="px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
+                      Restore to Active
+                    </button>
+                    ${historyCount > 0 ? `
+                      <button type="button" data-action="history" data-id="${escapeHtml(rec.id)}"
+                        class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+                        History (${historyCount})
+                      </button>
+                    ` : ''}
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="delete" data-id="${escapeHtml(rec.id)}"
+                      class="text-xs text-[var(--error)] hover:underline cursor-pointer">Delete</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }
+
+          const badgeStyle = `background: color-mix(in srgb, ${st.colorVar} 14%, transparent); color: ${st.colorVar};`;
+          const barColor = st.colorVar;
+          const resultColor = rec.result === 'Is in Safe Working Order'
+            ? 'var(--success)'
+            : rec.result === 'Rectification Needed'
+              ? 'var(--warning)'
+              : 'var(--error)';
+
+          return `
+            <article class="print-card rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="font-mono text-base font-semibold text-[var(--foreground)]">${escapeHtml(rec.scaffoldNumber || 'No Scaffold No.')}</h3>
+                    ${rec.saoNumber
+                      ? `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">SAO: ${escapeHtml(rec.saoNumber)}</span>`
+                      : `<span class="text-xs text-[var(--muted-foreground)]">No SAO</span>`}
+                    <span class="px-2 py-0.5 rounded text-xs font-medium" style="background: color-mix(in srgb, ${resultColor} 12%, transparent); color: ${resultColor};">
+                      ${escapeHtml(rec.result)}
+                    </span>
+                  </div>
+                  <div class="text-sm text-[var(--foreground)]">
+                    <span class="font-medium">${escapeHtml(rec.location)}</span>${rec.locationDescription ? ` <span class="text-[var(--muted-foreground)]">&mdash; ${escapeHtml(rec.locationDescription)}</span>` : ''}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)]">
+                    Competent Person (CP): <span class="font-medium text-[var(--foreground)]">${escapeHtml(rec.cpName)}</span>
+                  </div>
+                </div>
+
+                <div class="flex sm:flex-col items-start sm:items-end gap-1 shrink-0">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums" style="${badgeStyle}">
+                    ${escapeHtml(st.label)}
+                  </span>
+                  <span class="text-xs text-[var(--muted-foreground)] font-mono">
+                    Due: ${formatPrettyDate(st.dueDate)}
+                  </span>
+                  ${st.adjusted ? `<span class="text-xs text-[var(--warning)]">Earlier (${escapeHtml(st.skippedReasons.join(', '))})</span>` : ''}
+                </div>
+              </div>
+
+              <!-- 14-day progress bar & notice markers -->
+              <div class="space-y-1.5">
+                <div class="h-1.5 w-full rounded-full bg-[var(--secondary)] overflow-hidden">
+                  <div class="h-full rounded-full transition-all" style="width: ${st.progressPct}%; background: ${barColor};"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                  <span>Inspected: <strong class="font-mono text-[var(--foreground)]">${formatPrettyDate(rec.inspectionDate)}</strong></span>
+                  <span>2-Day Alert: <span class="font-mono">${formatPrettyDate(st.notice2dDate)}</span></span>
+                  <span>1-Day Alert: <span class="font-mono">${formatPrettyDate(st.notice1dDate)}</span></span>
+                </div>
+              </div>
+
+              ${rec.remarks ? `<p class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] rounded px-2.5 py-1.5 border border-[var(--card-border)]">${escapeHtml(rec.remarks)}</p>` : ''}
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] no-print">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-action="reinspect" data-id="${escapeHtml(rec.id)}"
+                    class="px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                    Update (Reset 14d)
+                  </button>
+                  <button type="button" data-action="ics" data-id="${escapeHtml(rec.id)}"
+                    class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
+                    Calendar Alert (.ics)
+                  </button>
+                  ${historyCount > 0 ? `
+                    <button type="button" data-action="history" data-id="${escapeHtml(rec.id)}"
+                      class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+                      History (${historyCount})
+                    </button>
+                  ` : ''}
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-action="edit" data-id="${escapeHtml(rec.id)}"
+                    class="text-xs text-[var(--link)] hover:underline cursor-pointer">Edit</button>
+                  <button type="button" data-action="delete" data-id="${escapeHtml(rec.id)}"
+                    class="text-xs text-[var(--error)] hover:underline cursor-pointer">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // --- Form Handling ---
+
+      function toggleOtherLocation(focusInput = false) {
+        const sel = document.getElementById('scaffoldLocation').value;
+        const wrap = document.getElementById('otherLocationWrap');
+        const otherInput = document.getElementById('scaffoldLocationOther');
+        if (sel === 'OTHERS') {
+          wrap.classList.remove('hidden');
+          otherInput.required = true;
+          if (focusInput) otherInput.focus();
+        } else {
+          wrap.classList.add('hidden');
+          otherInput.required = false;
+          otherInput.value = '';
+        }
+      }
+
+      function toggleOtherCp(focusInput = false) {
+        const sel = document.getElementById('cpName').value;
+        const wrap = document.getElementById('otherCpWrap');
+        const otherInput = document.getElementById('cpNameOther');
+        if (sel === 'OTHERS') {
+          wrap.classList.remove('hidden');
+          otherInput.required = true;
+          if (focusInput) otherInput.focus();
+        } else {
+          wrap.classList.add('hidden');
+          otherInput.required = false;
+          otherInput.value = '';
+        }
+      }
+
+      function toggleReinspectOtherCp(focusInput = false) {
+        const sel = document.getElementById('reinspectCp').value;
+        const wrap = document.getElementById('reinspectOtherCpWrap');
+        const otherInput = document.getElementById('reinspectCpOther');
+        if (sel === 'OTHERS') {
+          wrap.classList.remove('hidden');
+          otherInput.required = true;
+          if (focusInput) otherInput.focus();
+        } else {
+          wrap.classList.add('hidden');
+          otherInput.required = false;
+          otherInput.value = '';
+        }
+      }
+
+      document.getElementById('scaffoldLocation').addEventListener('change', () => toggleOtherLocation(true));
+      document.getElementById('cpName').addEventListener('change', () => toggleOtherCp(true));
+      document.getElementById('reinspectCp').addEventListener('change', () => toggleReinspectOtherCp(true));
+
+      function resetForm() {
+        document.getElementById('scaffoldForm').reset();
+        document.getElementById('editId').value = '';
+        document.getElementById('inspectionDate').value = todayStr();
+        document.getElementById('formHeading').textContent = 'New Form 5 Record';
+        document.getElementById('btnSubmit').textContent = 'Save Form 5 Record';
+        document.getElementById('btnCancelEdit').classList.add('hidden');
+        document.getElementById('formError').classList.add('hidden');
+        toggleOtherLocation(false);
+        toggleOtherCp(false);
+        updateSchedulePreview();
+      }
+
+      function startEdit(id) {
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+        document.getElementById('editId').value = rec.id;
+        document.getElementById('scaffoldNumber').value = rec.scaffoldNumber || '';
+        document.getElementById('saoNumber').value = rec.saoNumber || '';
+        if (PRESET_LOCATIONS.includes(rec.location)) {
+          document.getElementById('scaffoldLocation').value = rec.location;
+          toggleOtherLocation(false);
+        } else {
+          document.getElementById('scaffoldLocation').value = 'OTHERS';
+          toggleOtherLocation(false);
+          document.getElementById('scaffoldLocationOther').value = rec.location || '';
+        }
+        document.getElementById('locationDescription').value = rec.locationDescription || '';
+        if (PRESET_CP_NAMES.includes(rec.cpName)) {
+          document.getElementById('cpName').value = rec.cpName;
+          toggleOtherCp(false);
+        } else {
+          document.getElementById('cpName').value = 'OTHERS';
+          toggleOtherCp(false);
+          document.getElementById('cpNameOther').value = rec.cpName || '';
+        }
+        document.getElementById('inspectionDate').value = rec.inspectionDate;
+        document.getElementById('inspectionResult').value = rec.result || 'Is in Safe Working Order';
+        document.getElementById('remarks').value = rec.remarks || '';
+        document.getElementById('formHeading').textContent = `Edit ${getRecordLabel(rec)}`;
+        document.getElementById('btnSubmit').textContent = 'Update Record';
+        document.getElementById('btnCancelEdit').classList.remove('hidden');
+        document.getElementById('formError').classList.add('hidden');
+        updateSchedulePreview();
+        document.getElementById('scaffoldNumber').focus();
+      }
+
+      document.getElementById('scaffoldForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const errEl = document.getElementById('formError');
+        const scaffoldNumber = document.getElementById('scaffoldNumber').value.trim();
+        const saoNumber = document.getElementById('saoNumber').value.trim();
+        const selectedLocation = document.getElementById('scaffoldLocation').value;
+        const otherLocation = document.getElementById('scaffoldLocationOther').value.trim();
+        const location = selectedLocation === 'OTHERS' ? otherLocation : selectedLocation;
+        const locationDescription = document.getElementById('locationDescription').value.trim();
+        const selectedCp = document.getElementById('cpName').value;
+        const otherCp = document.getElementById('cpNameOther').value.trim();
+        const cpName = selectedCp === 'OTHERS' ? otherCp : selectedCp;
+        const inspectionDate = document.getElementById('inspectionDate').value;
+        const result = document.getElementById('inspectionResult').value;
+        const remarks = document.getElementById('remarks').value.trim();
+
+        if (selectedLocation === 'OTHERS' && !otherLocation) {
+          errEl.textContent = 'Please enter the custom Scaffold Location for OTHERS.';
+          errEl.classList.remove('hidden');
+          document.getElementById('scaffoldLocationOther').focus();
+          return;
+        }
+
+        if (selectedCp === 'OTHERS' && !otherCp) {
+          errEl.textContent = 'Please enter the custom Scaffold CP Name for OTHERS.';
+          errEl.classList.remove('hidden');
+          document.getElementById('cpNameOther').focus();
+          return;
+        }
+
+        if (!location || !cpName || !inspectionDate) {
+          errEl.textContent = 'Please complete Scaffold Location, CP Name, and Inspection Date.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const editId = document.getElementById('editId').value;
+        if (editId) {
+          const idx = records.findIndex(r => r.id === editId);
+          if (idx !== -1) {
+            records[idx] = {
+              ...records[idx],
+              scaffoldNumber,
+              saoNumber,
+              location,
+              locationDescription,
+              cpName,
+              inspectionDate,
+              result,
+              remarks
+            };
+            showToast(`Updated Form 5 record for ${getRecordLabel(records[idx])}.`);
+          }
+        } else {
+          const newRec = {
+            id: 'scf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            scaffoldNumber,
+            saoNumber,
+            location,
+            locationDescription,
+            cpName,
+            inspectionDate,
+            result,
+            remarks,
+            history: []
+          };
+          records.unshift(newRec);
+          const sched = calculateNextDueSchedule(inspectionDate);
+          showToast(`Saved ${getRecordLabel(newRec)}. Next Form 5 due: ${formatPrettyDate(sched.dueDate)}${sched.adjusted ? ' (adjusted earlier for Sun/HK holiday)' : ''}.`);
+        }
+
+        saveRecords();
+        resetForm();
+        render();
+        checkAndSendNotifications();
+      });
+
+      // --- Re-inspect Modal ---
+      function openReinspectModal(id) {
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+        document.getElementById('reinspectId').value = rec.id;
+        const locSummary = rec.locationDescription ? `${rec.location} (${rec.locationDescription})` : rec.location;
+        document.getElementById('reinspectSubtitle').textContent =
+          `${getRecordLabel(rec)} — ${locSummary} (Previous inspection: ${formatPrettyDate(rec.inspectionDate)})`;
+        document.getElementById('reinspectDate').value = todayStr();
+        if (PRESET_CP_NAMES.includes(rec.cpName)) {
+          document.getElementById('reinspectCp').value = rec.cpName;
+          toggleReinspectOtherCp(false);
+        } else {
+          document.getElementById('reinspectCp').value = 'OTHERS';
+          toggleReinspectOtherCp(false);
+          document.getElementById('reinspectCpOther').value = rec.cpName || '';
+        }
+        document.getElementById('reinspectSao').value = rec.saoNumber || '';
+        document.getElementById('reinspectResult').value = 'Is in Safe Working Order';
+        document.getElementById('reinspectRemarks').value = '';
+        updateReinspectPreview();
+        document.getElementById('reinspectModal').classList.remove('hidden');
+      }
+
+      function updateReinspectPreview() {
+        const d = document.getElementById('reinspectDate').value;
+        const res = document.getElementById('reinspectResult').value;
+        const labelEl = document.getElementById('reinspectNextDueLabel');
+        const dueEl = document.getElementById('reinspectNextDue');
+        const noteEl = document.getElementById('reinspectAdjustNote');
+        const submitBtn = document.getElementById('btnReinspectSubmit');
+        if (res === 'Dismantle Scaffold') {
+          labelEl.textContent = 'Status After Confirm';
+          dueEl.textContent = 'Dismantled / Cancel List (No 14d alerts)';
+          noteEl.classList.add('hidden');
+          noteEl.textContent = '';
+          submitBtn.textContent = 'Confirm Dismantle / Cancel';
+        } else {
+          labelEl.textContent = 'Next Inspection Due';
+          submitBtn.textContent = 'Confirm & Reset 14 Days';
+          if (!d) {
+            dueEl.textContent = '—';
+            noteEl.classList.add('hidden');
+            noteEl.textContent = '';
+            return;
+          }
+          const sched = calculateNextDueSchedule(d);
+          dueEl.textContent = formatPrettyDate(sched.dueDate);
+          if (sched.adjusted) {
+            noteEl.textContent = `Moved earlier from ${formatPrettyDate(sched.rawDueDate)} (${sched.skippedReasons.join(', ')})`;
+            noteEl.classList.remove('hidden');
+          } else {
+            noteEl.classList.add('hidden');
+            noteEl.textContent = '';
+          }
+        }
+      }
+
+      function closeReinspectModal() {
+        document.getElementById('reinspectModal').classList.add('hidden');
+      }
+
+      document.getElementById('reinspectDate').addEventListener('change', updateReinspectPreview);
+      document.getElementById('reinspectResult').addEventListener('change', updateReinspectPreview);
+      document.getElementById('btnCloseReinspect').addEventListener('click', closeReinspectModal);
+      document.getElementById('btnCancelReinspect').addEventListener('click', closeReinspectModal);
+
+      document.getElementById('reinspectForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('reinspectId').value;
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+
+        const newDate = document.getElementById('reinspectDate').value;
+        const selectedCp = document.getElementById('reinspectCp').value;
+        const otherCp = document.getElementById('reinspectCpOther').value.trim();
+        const newCp = selectedCp === 'OTHERS' ? otherCp : selectedCp;
+        const newSao = document.getElementById('reinspectSao').value.trim();
+        const newResult = document.getElementById('reinspectResult').value;
+        const newRemarks = document.getElementById('reinspectRemarks').value.trim();
+        if (!newDate || !newCp) return;
+
+        if (!Array.isArray(rec.history)) rec.history = [];
+        rec.history.unshift({
+          inspectionDate: rec.inspectionDate,
+          cpName: rec.cpName,
+          saoNumber: rec.saoNumber || '',
+          result: rec.result,
+          remarks: rec.remarks || ''
+        });
+
+        rec.inspectionDate = newDate;
+        rec.cpName = newCp;
+        rec.saoNumber = newSao;
+        rec.remarks = newRemarks;
+
+        if (newResult === 'Dismantle Scaffold') {
+          rec.dismantled = true;
+          rec.dismantledDate = newDate;
+          rec.result = 'Dismantled / Cancelled';
+          saveRecords();
+          closeReinspectModal();
+          render();
+          showToast(`Moved ${getRecordLabel(rec)} to Dismantled / Cancel List. 14-day reminders stopped.`);
+          return;
+        }
+
+        rec.dismantled = false;
+        delete rec.dismantledDate;
+        rec.result = newResult;
+
+        saveRecords();
+        closeReinspectModal();
+        render();
+        const nextSched = calculateNextDueSchedule(newDate);
+        showToast(`Form 5 renewed for ${getRecordLabel(rec)}. Next due: ${formatPrettyDate(nextSched.dueDate)}${nextSched.adjusted ? ' (adjusted earlier for Sun/HK holiday)' : ''}.`);
+      });
+
+      // --- History Modal ---
+      function openHistoryModal(id) {
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+        document.getElementById('historyTitle').textContent = `History — ${getRecordLabel(rec)}`;
+        const entries = [
+          {
+            current: true,
+            inspectionDate: rec.dismantled ? (rec.dismantledDate || rec.inspectionDate) : rec.inspectionDate,
+            cpName: rec.cpName,
+            saoNumber: rec.saoNumber,
+            result: rec.result,
+            remarks: rec.remarks
+          },
+          ...(rec.history || [])
+        ];
+        document.getElementById('historyBody').innerHTML = entries.map(item => `
+          <div class="rounded-md border border-[var(--card-border)] bg-[var(--background)] p-3 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-semibold text-[var(--foreground)]">${formatPrettyDate(item.inspectionDate)}</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+                ${item.current ? 'Current · ' : ''}${escapeHtml(item.result)}
+              </span>
+            </div>
+            <div class="text-[var(--muted-foreground)]">
+              CP: <span class="text-[var(--foreground)]">${escapeHtml(item.cpName)}</span>
+              ${item.saoNumber ? ` &middot; SAO: <span class="font-mono">${escapeHtml(item.saoNumber)}</span>` : ''}
+            </div>
+            ${item.remarks ? `<div class="text-[var(--muted-foreground)]">${escapeHtml(item.remarks)}</div>` : ''}
+          </div>
+        `).join('');
+        document.getElementById('historyModal').classList.remove('hidden');
+      }
+
+      document.getElementById('btnCloseHistory').addEventListener('click', () => {
+        document.getElementById('historyModal').classList.add('hidden');
+      });
+
+      // --- Delegated Click Actions ---
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+
+        if (action === 'reinspect') {
+          openReinspectModal(id);
+        } else if (action === 'restore') {
+          if (!Array.isArray(rec.history)) rec.history = [];
+          rec.history.unshift({
+            inspectionDate: rec.dismantledDate || rec.inspectionDate,
+            cpName: rec.cpName,
+            saoNumber: rec.saoNumber || '',
+            result: rec.result || 'Dismantled / Cancelled',
+            remarks: rec.remarks || ''
+          });
+          rec.dismantled = false;
+          delete rec.dismantledDate;
+          rec.inspectionDate = todayStr();
+          rec.result = 'Is in Safe Working Order';
+          saveRecords();
+          render();
+          showToast(`Restored ${getRecordLabel(rec)} to active Form 5 register.`);
+        } else if (action === 'edit') {
+          startEdit(id);
+        } else if (action === 'history') {
+          openHistoryModal(id);
+        } else if (action === 'ics') {
+          exportIcs([rec], `form5-${getRecordLabel(rec).replace(/[^a-zA-Z0-9_-]/g, '_')}.ics`);
+        } else if (action === 'delete') {
+          records = records.filter(r => r.id !== id);
+          saveRecords();
+          if (document.getElementById('editId').value === id) resetForm();
+          render();
+          showToast(`Deleted scaffold record ${getRecordLabel(rec)}.`);
+        }
+      });
+
+      // --- Toolbar & Header Controls ---
+      document.getElementById('inspectionDate').addEventListener('change', updateSchedulePreview);
+      document.getElementById('btnResetForm').addEventListener('click', resetForm);
+      document.getElementById('btnCancelEdit').addEventListener('click', resetForm);
+      document.getElementById('btnCloseToast').addEventListener('click', () => {
+        document.getElementById('toastBar').classList.add('hidden');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        currentSearch = e.target.value;
+        render();
+      });
+
+      document.getElementById('filterLocation').addEventListener('change', e => {
+        currentLocationFilter = e.target.value;
+        render();
+      });
+
+      document.getElementById('filterCp').addEventListener('change', e => {
+        currentCpFilter = e.target.value;
+        render();
+      });
+
+      document.getElementById('btnClearFilters').addEventListener('click', () => {
+        currentSearch = '';
+        currentLocationFilter = '';
+        currentCpFilter = '';
+        currentFilter = 'all';
+        document.getElementById('searchInput').value = '';
+        render();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        currentSort = e.target.value;
+        render();
+      });
+
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      document.getElementById('btnNotifyToggle').addEventListener('click', handleNotifyToggle);
+      document.getElementById('btnExportAllIcs').addEventListener('click', () => {
+        exportIcs(records.filter(r => !r.dismantled), `form5-all-reminders-${todayStr()}.ics`);
+      });
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnLoadSample').addEventListener('click', () => {
+        const demos = createDemoRecords();
+        const existingNums = new Set(records.map(r => r.scaffoldNumber));
+        const toAdd = demos.filter(d => !existingNums.has(d.scaffoldNumber));
+        if (!toAdd.length) {
+          showToast('Sample scaffolds are already in the register.');
+          return;
+        }
+        records = [...toAdd, ...records];
+        saveRecords();
+        render();
+        showToast(`Added ${toAdd.length} sample scaffold record(s) to preview 1-day and 2-day alerts.`);
+      });
+
+      // --- Company Logo Upload & Persistence ---
+      function renderCompanyLogo(dataUrl) {
+        const addBtn = document.getElementById('btnAddLogo');
+        const previewWrap = document.getElementById('logoPreviewWrap');
+        const img = document.getElementById('companyLogoImg');
+        if (dataUrl) {
+          img.src = dataUrl;
+          previewWrap.classList.remove('hidden');
+          addBtn.classList.add('hidden');
+        } else {
+          img.removeAttribute('src');
+          previewWrap.classList.add('hidden');
+          addBtn.classList.remove('hidden');
+        }
+      }
+
+      function loadCompanyLogo() {
+        let saved = '';
+        try {
+          saved = localStorage.getItem(LOGO_STORAGE_KEY) || '';
+        } catch {}
+        renderCompanyLogo(saved || DEFAULT_COMPANY_LOGO_URL);
+      }
+
+      function saveCompanyLogo(dataUrl) {
+        try {
+          if (dataUrl) localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+          else localStorage.removeItem(LOGO_STORAGE_KEY);
+        } catch {
+          showToast('Logo displayed, but browser storage is full — try a smaller image file.');
+        }
+        renderCompanyLogo(dataUrl);
+      }
+
+      function handleLogoFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select a valid image file (PNG, JPG, SVG, or WebP).');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const rawUrl = reader.result;
+          // Preserve vector crispness for SVG
+          if (file.type === 'image/svg+xml') {
+            saveCompanyLogo(rawUrl);
+            showToast('Company logo updated.');
+            return;
+          }
+          // Downscale large raster logos so localStorage stays lightweight
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 480;
+            const maxH = 160;
+            let { width, height } = img;
+            const scale = Math.min(1, maxW / width, maxH / height);
+            if (scale < 1) {
+              width = Math.max(1, Math.round(width * scale));
+              height = Math.max(1, Math.round(height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              saveCompanyLogo(canvas.toDataURL('image/png'));
+            } else {
+              saveCompanyLogo(rawUrl);
+            }
+            showToast('Company logo updated.');
+          };
+          img.onerror = () => showToast('Could not read the selected image file.');
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      const logoFileInput = document.getElementById('logoFileInput');
+      document.getElementById('btnAddLogo').addEventListener('click', () => logoFileInput.click());
+      document.getElementById('btnChangeLogo').addEventListener('click', () => logoFileInput.click());
+      document.getElementById('btnRemoveLogo').addEventListener('click', () => {
+        saveCompanyLogo('');
+        logoFileInput.value = '';
+        showToast('Company logo removed.');
+      });
+      logoFileInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleLogoFile(file);
+        e.target.value = '';
+      });
+
+      // --- Initialize ---
+      loadCompanyLogo();
+      document.getElementById('inspectionDate').value = todayStr();
+      updateSchedulePreview();
+      loadRecords();
+      updateNotifyButton();
+      render();
+      checkAndSendNotifications();
+      setInterval(() => {
+        render();
+        checkAndSendNotifications();
+      }, 60000);
+    })();
+  </script>
+</body>
+</html>
